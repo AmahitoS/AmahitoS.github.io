@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="uk">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AmahitoS | Video Editor Portfolio</title>
+    <title>AmahitoS | Портфоліо відеомонтажера</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="icon" type="image/png" href="favicon.png">
     <style>
-        /* БАЗОВЫЕ НАСТРОЙКИ СТРАНИЦЫ */
+        /* БАЗОВІ НАЛАШТУВАННЯ СТОРІНКИ */
         * {
             box-sizing: border-box;
             margin: 0;
@@ -26,31 +26,102 @@
             color: #f5f5f7;
             font-family: 'Inter', sans-serif;
             overflow-x: hidden;
+            position: relative;
         }
 
-        /* БЕЛЫЕ СВЕТЯЩИЕСЯ БЛИКИ ПО УГЛАМ */
+        /* ТОНКА ФОНОВА СІТКА ДЛЯ ГЛИБИНИ */
+        .bg-grid {
+            position: fixed;
+            inset: 0;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+            background-size: 60px 60px;
+            mask-image: radial-gradient(circle at center, black 35%, transparent 85%);
+            -webkit-mask-image: radial-gradient(circle at center, black 35%, transparent 85%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* СВІТЛОВІ БЛІКИ ПО КУТАХ */
         .corner-glow {
             position: fixed;
             width: 500px;
             height: 500px;
-            background: radial-gradient(circle, rgba(255, 255, 255, 0.18) 0%, transparent 70%);
-            filter: blur(60px);
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.14) 0%, transparent 70%);
+            filter: blur(70px);
             pointer-events: none;
             z-index: 1;
         }
-        .glow-top-left { top: -200px; left: -200px; }
-        .glow-top-right { top: -200px; right: -200px; }
-        .glow-bottom-left { bottom: -200px; left: -200px; }
-        .glow-bottom-right { bottom: -200px; right: -200px; }
+        .glow-top-left { top: -220px; left: -220px; }
+        .glow-top-right { top: -220px; right: -220px; }
+        .glow-bottom-left { bottom: -220px; left: -220px; }
+        .glow-bottom-right { bottom: -220px; right: -220px; }
+
+        .glow {
+            position: fixed;
+            width: 650px;
+            height: 650px;
+            background: radial-gradient(circle, rgba(0, 112, 243, 0.12) 0%, transparent 70%);
+            top: 10%;
+            left: -150px;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* ПЛАВАЮЧА НАВІГАЦІЯ */
+        .navbar {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            padding: 12px 26px;
+            border-radius: 999px;
+            background: rgba(10, 14, 20, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .navbar a {
+            color: #a1a1a6;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .navbar a:hover {
+            color: #00ff94;
+        }
+
+        .nav-cta {
+            color: #05070a !important;
+            background: #00ff94;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-weight: 600 !important;
+            transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+        }
+
+        .nav-cta:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(0, 255, 148, 0.5);
+        }
 
         .glow-text {
             color: #ffffff;
-            text-shadow: 0 0 8px rgba(255, 255, 255, 0.8), 0 0 20px rgba(255, 255, 255, 0.4);
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.7), 0 0 20px rgba(255, 255, 255, 0.35);
         }
 
         .green-glow-text {
             color: #00ff94;
-            text-shadow: 0 0 8px rgba(0, 255, 148, 0.8), 0 0 20px rgba(0, 255, 148, 0.3);
+            text-shadow: 0 0 8px rgba(0, 255, 148, 0.7), 0 0 20px rgba(0, 255, 148, 0.25);
         }
 
         section {
@@ -61,7 +132,7 @@
             z-index: 2;
             opacity: 0;
             transform: translateY(30px);
-            transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+            transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
         }
 
         section.reveal {
@@ -69,7 +140,7 @@
             transform: translateY(0);
         }
 
-        /* ГЛАВНЫЙ ЭКРАН */
+        /* ГОЛОВНИЙ ЕКРАН */
         .hero {
             min-height: 100vh;
             display: flex;
@@ -79,12 +150,13 @@
             text-align: center;
             opacity: 1;
             transform: none;
+            padding-top: 120px;
         }
 
         .hero-title-container {
-            margin-bottom: 15px;
-            filter: drop-shadow(0 0 15px rgba(0, 255, 148, 0.5)) 
-                    drop-shadow(0 0 35px rgba(0, 112, 243, 0.4));
+            margin-bottom: 12px;
+            filter: drop-shadow(0 0 15px rgba(0, 255, 148, 0.45)) 
+                    drop-shadow(0 0 35px rgba(0, 112, 243, 0.35));
         }
 
         .gradient-nick span {
@@ -101,24 +173,39 @@
             font-style: italic;
             font-size: 38px;
             color: #00ff94;
-            margin-bottom: 30px;
-            text-shadow: 0 0 12px rgba(0, 255, 148, 0.8), 0 0 30px rgba(0, 255, 148, 0.4);
+            margin-bottom: 28px;
+            text-shadow: 0 0 12px rgba(0, 255, 148, 0.75), 0 0 30px rgba(0, 255, 148, 0.35);
         }
 
         .hero-descr {
             max-width: 600px;
             font-size: 18px;
             color: #a1a1a6;
-            line-height: 1.6;
+            line-height: 1.65;
+        }
+
+        .scroll-hint {
+            position: absolute;
+            bottom: 35px;
+            color: #86868b;
+            font-size: 18px;
+            animation: floatDown 2s ease-in-out infinite;
+            text-decoration: none;
+        }
+
+        @keyframes floatDown {
+            0%, 100% { transform: translateY(0); opacity: 0.5; }
+            50% { transform: translateY(8px); opacity: 1; color: #00ff94; }
         }
 
         .section-title {
             font-size: 40px;
             font-weight: 700;
             margin-bottom: 50px;
+            letter-spacing: -0.5px;
         }
 
-        /* АВТОМАТИЧЕСКАЯ БЕСКОНЕЧНАЯ КАРУСЕЛЬ */
+        /* АВТОМАТИЧНА НЕСКІНЧЕННА КАРУСЕЛЬ */
         .carousel-wrapper {
             width: 100vw;
             position: relative;
@@ -127,7 +214,9 @@
             margin-left: -50vw;
             margin-right: -50vw;
             overflow: hidden;
-            padding: 30px 0;
+            padding: 35px 0;
+            mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+            -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
         }
 
         .carousel-track {
@@ -136,6 +225,11 @@
             width: max-content;
             animation: scrollMarquee 28s linear infinite;
             padding-left: 25px;
+            will-change: transform;
+        }
+
+        .carousel-wrapper:hover .carousel-track {
+            animation-play-state: paused;
         }
 
         @keyframes scrollMarquee {
@@ -143,29 +237,29 @@
             100% { transform: translateX(calc(-50% - 12.5px)); }
         }
 
-        /* КАРТОЧКИ ПРИЛОЖЕНИЙ */
+        /* КАРТКИ ПРОГРАМ */
         .app-card {
-            background: rgba(255, 255, 255, 0.02);
+            background: rgba(255, 255, 255, 0.025);
             border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 24px;
             min-width: 320px;
             width: 320px;
             padding: 35px;
             transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.4s, box-shadow 0.4s, background 0.4s;
-            backdrop-filter: blur(10px);
+            backdrop-filter: blur(12px);
         }
 
         .app-card:hover {
-            transform: scale(1.08);
+            transform: translateY(-6px) scale(1.04);
             border-color: #00ff94;
-            box-shadow: 0 0 40px rgba(0, 255, 148, 0.25);
-            background: rgba(0, 255, 148, 0.03);
+            box-shadow: 0 12px 40px rgba(0, 255, 148, 0.2);
+            background: rgba(0, 255, 148, 0.04);
         }
 
         .app-icon {
-            width: 100px;
-            height: 100px;
-            margin-bottom: 25px;
+            width: 90px;
+            height: 90px;
+            margin-bottom: 22px;
             object-fit: contain;
         }
 
@@ -179,36 +273,36 @@
 
         .app-card p {
             font-size: 15px;
-            color: #86868b;
+            color: #98989d;
             line-height: 1.6;
         }
 
-        /* КАРТОЧКИ С СЕТКОЙ */
+        /* КАРТКИ ПЕРЕВАГ */
         .features-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
             gap: 25px;
         }
 
         .feature-card {
-            background: rgba(255, 255, 255, 0.01);
-            padding: 30px;
+            background: rgba(255, 255, 255, 0.02);
+            padding: 32px 28px;
             border-radius: 20px;
             position: relative;
-            border: 1px solid rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.05);
             transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.4s, background 0.4s;
+            backdrop-filter: blur(8px);
         }
 
         .feature-card:hover {
-            transform: scale(1.05);
-            box-shadow: 0 0 35px rgba(0, 112, 243, 0.25);
-            background: rgba(0, 112, 243, 0.03);
+            transform: translateY(-5px) scale(1.03);
+            box-shadow: 0 10px 35px rgba(0, 112, 243, 0.22);
+            background: rgba(0, 112, 243, 0.04);
         }
 
         .card-border-svg {
             position: absolute;
-            top: 0;
-            left: 0;
+            inset: 0;
             width: 100%;
             height: 100%;
             pointer-events: none;
@@ -224,13 +318,22 @@
             fill: transparent;
             stroke: #0070f3;
             stroke-width: 2px;
-            stroke-dasharray: 1000;
-            stroke-dashoffset: 1000;
-            transition: stroke-dashoffset 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+            stroke-dasharray: 100;
+            stroke-dashoffset: 100;
+            transition: stroke-dashoffset 0.65s cubic-bezier(0.25, 1, 0.5, 1);
         }
 
         .feature-card:hover .card-border-svg rect {
             stroke-dashoffset: 0;
+        }
+
+        .feature-icon {
+            font-size: 22px;
+            color: #0070f3;
+            margin-bottom: 16px;
+            display: inline-block;
+            position: relative;
+            z-index: 2;
         }
 
         .feature-card h3, .feature-card p {
@@ -244,12 +347,12 @@
         }
 
         .feature-card p {
-            font-size: 14px;
+            font-size: 14.5px;
             color: #a1a1a6;
-            line-height: 1.5;
+            line-height: 1.55;
         }
 
-        /* ПОРТФОЛИО СЛАЙДЕР */
+        /* СЛАЙДЕР ПОРТФОЛІО */
         .slider-container {
             position: relative;
             display: flex;
@@ -257,13 +360,13 @@
             justify-content: center;
             width: 100%;
             margin: 0 auto;
-            padding: 20px 0;
+            padding: 10px 0;
         }
 
         .slider-track-wrapper {
             overflow: hidden;
             width: 90%;
-            padding: 30px 0;
+            padding: 35px 0;
         }
 
         .slider-track {
@@ -278,8 +381,8 @@
             background: #0f1319;
             border-radius: 24px;
             overflow: hidden;
-            border: 2px solid rgba(255, 255, 255, 0.03);
-            transition: transform 0.5s ease, opacity 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease, width 0.3s ease, aspect-ratio 0.3s ease;
+            border: 2px solid rgba(255, 255, 255, 0.04);
+            transition: transform 0.5s ease, opacity 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease, width 0.3s ease;
             opacity: 0.25;
             transform: scale(0.85);
             position: relative;
@@ -302,7 +405,7 @@
             opacity: 1;
             transform: scale(1.03);
             border-color: #00ff94;
-            box-shadow: 0 0 50px rgba(0, 255, 148, 0.35), 0 0 20px rgba(0, 255, 148, 0.2);
+            box-shadow: 0 0 50px rgba(0, 255, 148, 0.3), 0 0 20px rgba(0, 255, 148, 0.15);
             z-index: 5;
         }
 
@@ -313,43 +416,113 @@
             display: block;
         }
 
+        .slider-controls {
+            display: contents;
+        }
+
         .slider-btn {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
             color: #fff;
-            width: 60px;
-            height: 60px;
+            width: 56px;
+            height: 56px;
             border-radius: 50%;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 20px;
+            font-size: 18px;
             transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
             z-index: 10;
             user-select: none;
-            backdrop-filter: blur(5px);
+            backdrop-filter: blur(8px);
+            flex-shrink: 0;
         }
 
         .slider-btn:hover {
             background: #00ff94;
             color: #05070a;
             border-color: #00ff94;
-            box-shadow: 0 0 20px #00ff94;
+            box-shadow: 0 0 22px rgba(0, 255, 148, 0.6);
             transform: scale(1.1);
         }
 
-        .prev-btn { margin-right: -20px; }
-        .next-btn { margin-left: -20px; }
+        .prev-btn { margin-right: -15px; }
+        .next-btn { margin-left: -15px; }
 
-        /* АДАПТИВНОСТЬ ПОД МОБИЛЬНЫЕ */
+        /* ФІНАЛЬНИЙ БЛОК (CTA) */
+        .cta-box {
+            text-align: center;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(0, 255, 148, 0.03) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 32px;
+            padding: 70px 30px;
+            margin-top: 40px;
+            margin-bottom: 80px;
+            backdrop-filter: blur(12px);
+        }
+
+        .cta-box h2 {
+            font-size: 48px;
+            margin-bottom: 18px;
+            letter-spacing: -0.5px;
+        }
+
+        .cta-box p {
+            color: #98989d;
+            margin-bottom: 38px;
+            font-size: 18px;
+            max-width: 520px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+
+        .btn-tg {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 18px 36px;
+            font-size: 17px;
+            font-weight: 600;
+            color: #05070a;
+            background: linear-gradient(135deg, #00ff94 0%, #00d4ff 100%);
+            border-radius: 999px;
+            text-decoration: none;
+            box-shadow: 0 0 25px rgba(0, 255, 148, 0.35);
+            transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.3s ease;
+        }
+
+        .btn-tg:hover {
+            transform: translateY(-3px) scale(1.04);
+            box-shadow: 0 10px 35px rgba(0, 255, 148, 0.6);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 20px 45px;
+            color: #5e5e63;
+            font-size: 13px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* АДАПТИВНІСТЬ ПІД МОБІЛЬНІ */
         @media (max-width: 768px) {
-            .video-slide.horizontal { width: 360px !important; }
+            .navbar {
+                gap: 16px;
+                padding: 10px 18px;
+                width: calc(100% - 32px);
+                justify-content: space-between;
+            }
+            .navbar a { font-size: 13px; }
+            .video-slide.horizontal { width: 340px !important; }
             .video-slide.vertical { width: 220px !important; }
 
             .slider-btn {
-                width: 45px;
-                height: 45px;
+                width: 46px;
+                height: 46px;
                 font-size: 16px;
             }
             .corner-glow {
@@ -357,10 +530,10 @@
                 height: 300px;
             }
             section {
-                padding: 50px 16px;
+                padding: 60px 16px;
             }
             .gradient-nick span {
-                font-size: 48px;
+                font-size: 52px;
                 letter-spacing: -1px;
             }
             .hero-subtitle {
@@ -371,7 +544,7 @@
                 font-size: 15px;
             }
             .section-title {
-                font-size: 28px;
+                font-size: 30px;
                 margin-bottom: 30px;
                 text-align: center;
             }
@@ -379,33 +552,36 @@
                 min-width: 260px;
                 width: 260px;
                 padding: 25px;
-                border-radius: 16px;
+                border-radius: 18px;
             }
             .app-icon {
                 width: 70px;
                 height: 70px;
                 margin-bottom: 15px;
             }
-            .apple-garamond { font-size: 20px; }
+            .apple-garamond { font-size: 21px; }
             .features-grid { grid-template-columns: 1fr; gap: 16px; }
-            .feature-card { padding: 20px; }
-            .slider-container { flex-direction: column; gap: 20px; }
-            .slider-track-wrapper { width: 100%; }
-            .prev-btn { margin-right: 0; order: 2; }
-            .next-btn { margin-left: 0; order: 3; }
+            .feature-card { padding: 24px 20px; }
+            .slider-container { flex-direction: column; gap: 10px; }
+            .slider-track-wrapper { width: 100%; padding: 20px 0; }
+            .slider-controls { display: flex; gap: 20px; justify-content: center; margin-top: 10px; }
+            .prev-btn { margin-right: 0; }
+            .next-btn { margin-left: 0; }
             .video-slide.active { transform: scale(1); box-shadow: 0 0 30px rgba(0, 255, 148, 0.25); }
-            #contact h2 { font-size: 32px !important; }
+            .cta-box { padding: 45px 20px; border-radius: 24px; }
+            .cta-box h2 { font-size: 32px; }
+            .cta-box p { font-size: 15px; }
             .btn-tg { width: 100%; padding: 16px 20px; font-size: 16px; }
         }
 
         @media (max-width: 480px) {
-            .gradient-nick span { font-size: 36px; }
-            .hero-subtitle { font-size: 18px; }
+            .gradient-nick span { font-size: 40px; }
+            .hero-subtitle { font-size: 20px; }
             .video-slide.horizontal { width: 280px !important; }
-            .video-slide.vertical { width: 180px !important; }
+            .video-slide.vertical { width: 190px !important; }
         }
 
-        /* НАСТРОЙКА АНИМАЦИИ БУКВ В ЗАГОЛОВКАХ */
+        /* АНІМАЦІЯ ПОЯВИ ЛІТЕР У ЗАГОЛОВКАХ */
         .bounce-text span {
             display: inline-block;
             opacity: 0;
@@ -419,27 +595,23 @@
             85% { transform: translateY(0.5px) scale(0.99); }
             100% { opacity: 1; transform: translateY(0) scale(1); }
         }
-
-        .glow {
-            position: absolute;
-            width: 600px;
-            height: 600px;
-            background: radial-gradient(circle, rgba(0, 112, 243, 0.15) 0%, transparent 70%);
-            top: 10%;
-            left: -100px;
-            pointer-events: none;
-            z-index: 1;
-        }
     </style>
 </head>
 <body>
 
+    <div class="bg-grid"></div>
     <div class="corner-glow glow-top-left"></div>
     <div class="corner-glow glow-top-right"></div>
     <div class="corner-glow glow-bottom-left"></div>
     <div class="corner-glow glow-bottom-right"></div>
-
     <div class="glow"></div>
+
+    <nav class="navbar">
+        <a href="#skills">Навички</a>
+        <a href="#advantages">Підхід</a>
+        <a href="#portfolio">Роботи</a>
+        <a href="#contact" class="nav-cta">Зв’язатися</a>
+    </nav>
 
     <section class="hero">
         <div class="hero-title-container">
@@ -452,60 +624,64 @@
             <span>E</span><span>d</span><span>i</span><span>t</span><span>o</span><span>r</span><span>&nbsp;</span>
             <span>P</span><span>o</span><span>r</span><span>t</span><span>f</span><span>o</span><span>l</span><span>i</span><span>o</span>
         </div>
-        <p class="hero-descr">Создаю динамичный развлекательный контент и монтирую глубокие подкасты. Более года опыта в реализации крутых визуальных идеи.</p>
+        <p class="hero-descr">Створюю динамічний розважальний контент і монтую глибокі подкасти. Понад рік досвіду в реалізації крутих візуальних ідей.</p>
+
+        <a href="#skills" class="scroll-hint" aria-label="Гортати вниз">
+            <i class="fa-solid fa-chevron-down"></i>
+        </a>
     </section>
 
     <section id="skills">
-        <h2 class="section-title">Софт и навыки</h2>
+        <h2 class="section-title">Софт та навички</h2>
         <div class="carousel-wrapper">
             <div class="carousel-track">
                 
                 <div class="app-card">
-                    <img src="pr.png" class="app-icon" alt="Premiere Pro">
+                    <img src="pr.png" class="app-icon" alt="Adobe Premiere Pro">
                     <h3 class="apple-garamond glow-text">Adobe Premiere Pro</h3>
-                    <p>Монтирую долго и уверенно. С легкостью справляюсь с тяжелыми проектами, делаю длинные видео и многокамерный монтаж.</p>
+                    <p>Монтую давно та впевнено. З легкістю справляюся з важкими проєктами, роблю довгі відео та багатокамерний монтаж.</p>
                 </div>
 
                 <div class="app-card">
-                    <img src="ae.png" class="app-icon" alt="After Effects">
+                    <img src="ae.png" class="app-icon" alt="Adobe After Effects">
                     <h3 class="apple-garamond glow-text">Adobe After Effects</h3>
-                    <p>Недавно погрузился, сейчас активно изучаю. Создаю качественные анимации и графику для удержания внимания зрителя.</p>
+                    <p>Нещодавно занурився, зараз активно вивчаю. Створюю якісні анімації та графіку для утримання уваги глядача.</p>
                 </div>
 
                 <div class="app-card">
-                    <img src="ps.png" class="app-icon" alt="Photoshop">
+                    <img src="ps.png" class="app-icon" alt="Adobe Photoshop">
                     <h3 class="apple-garamond glow-text">Adobe Photoshop</h3>
-                    <p>Базовые знания и отличное чувство стиля. Использую для цветокоррекции, разработки превью и графических элементов.</p>
+                    <p>Базові знання та чудове відчуття стилю. Використовую для кольорокорекції, розробки прев'ю та графічних елементів.</p>
                 </div>
 
                 <div class="app-card">
                     <img src="cc.png" class="app-icon" alt="CapCut">
                     <h3 class="apple-garamond glow-text">CapCut</h3>
-                    <p>Спокойно владею, знаю приложение практически наизусть. Идеально для быстрой и стильной сборки Shorts, Reels и TikTok.</p>
+                    <p>Вільно володію, знаю застосунок практично напам'ять. Ідеально для швидкої та стильної збірки Shorts, Reels і TikTok.</p>
                 </div>
 
                 <div class="app-card">
-                    <img src="pr.png" class="app-icon" alt="Premiere Pro">
+                    <img src="pr.png" class="app-icon" alt="Adobe Premiere Pro">
                     <h3 class="apple-garamond glow-text">Adobe Premiere Pro</h3>
-                    <p>Монтирую долго и уверенно. С легкостью справляюсь с тяжелыми проектами, делаю длинные видео и многокамерный монтаж.</p>
+                    <p>Монтую давно та впевнено. З легкістю справляюся з важкими проєктами, роблю довгі відео та багатокамерний монтаж.</p>
                 </div>
 
                 <div class="app-card">
-                    <img src="ae.png" class="app-icon" alt="After Effects">
+                    <img src="ae.png" class="app-icon" alt="Adobe After Effects">
                     <h3 class="apple-garamond glow-text">Adobe After Effects</h3>
-                    <p>Недавно погрузился, сейчас активно изучаю. Создаю качественные анимации и графику для удержания внимания зрителя.</p>
+                    <p>Нещодавно занурився, зараз активно вивчаю. Створюю якісні анімації та графіку для утримання уваги глядача.</p>
                 </div>
 
                 <div class="app-card">
-                    <img src="ps.png" class="app-icon" alt="Photoshop">
+                    <img src="ps.png" class="app-icon" alt="Adobe Photoshop">
                     <h3 class="apple-garamond glow-text">Adobe Photoshop</h3>
-                    <p>Базовые знания и отличное чувство стиля. Использую для цветокоррекции, разработки превью и графических элементов.</p>
+                    <p>Базові знання та чудове відчуття стилю. Використовую для кольорокорекції, розробки прев'ю та графічних елементів.</p>
                 </div>
 
                 <div class="app-card">
                     <img src="cc.png" class="app-icon" alt="CapCut">
                     <h3 class="apple-garamond glow-text">CapCut</h3>
-                    <p>Спокойно владею, знаю приложение практически наизусть. Идеально для быстрой и стильной сборки Shorts, Reels и TikTok.</p>
+                    <p>Вільно володію, знаю застосунок практично напам'ять. Ідеально для швидкої та стильної збірки Shorts, Reels і TikTok.</p>
                 </div>
 
             </div>
@@ -513,60 +689,75 @@
     </section>
 
     <section id="advantages">
-        <h2 class="section-title">Профессиональный подход</h2>
+        <h2 class="section-title">Професійний підхід</h2>
         <div class="features-grid">
             
             <div class="feature-card">
-                <svg class="card-border-svg"><rect></rect></svg>
+                <svg class="card-border-svg"><rect pathLength="100"></rect></svg>
+                <i class="fa-solid fa-wand-magic-sparkles feature-icon"></i>
                 <h3 class="green-glow-text">Creativity</h3>
-                <p>Не просто выполняю ТЗ, а предлагаю крутые идеи, которые помогают развиваться каналу или компании.</p>
+                <p>Не просто виконую ТЗ, а пропоную круті ідеї, які допомагають розвиватися каналу чи компанії.</p>
             </div>
             
             <div class="feature-card">
-                <svg class="card-border-svg"><rect></rect></svg>
+                <svg class="card-border-svg"><rect pathLength="100"></rect></svg>
+                <i class="fa-solid fa-rotate feature-icon"></i>
                 <h3 class="green-glow-text">Free Revisions</h3>
-                <p>Спокойно и адекватно отношусь к правкам. Переделываю работу бесплатно до тех пор, пока результат не станет идеальным.</p>
+                <p>Спокійно й адекватно ставлюся до правок. Допрацьовую відео безкоштовно доти, доки результат не стане ідеальним.</p>
             </div>
             
             <div class="feature-card">
-                <svg class="card-border-svg"><rect></rect></svg>
+                <svg class="card-border-svg"><rect pathLength="100"></rect></svg>
+                <i class="fa-solid fa-clock-rotate-left feature-icon"></i>
                 <h3 class="green-glow-text">Responsibility</h3>
-                <p>Умею брать на себя ответственность за проект. Жестко соблюдаю дедлайны и никогда не пропадаю.</p>
+                <p>Вмію брати на себе відповідальність за проєкт. Чітко дотримуюсь дедлайнів і ніколи не зникаю.</p>
             </div>
             
             <div class="feature-card">
-                <svg class="card-border-svg"><rect></rect></svg>
+                <svg class="card-border-svg"><rect pathLength="100"></rect></svg>
+                <i class="fa-solid fa-comments feature-icon"></i>
                 <h3 class="green-glow-text">Communication</h3>
-                <p>Максимально коммуникабельный. Буду рад учиться и подстраиваться под уникальный стиль вашей компании.</p>
+                <p>Максимально комунікабельний. Із радістю навчатимуся та підлаштовуватимуся під унікальний стиль вашої компанії.</p>
             </div>
             
         </div>
     </section>
 
-   <section id="portfolio">
-        <h2 class="section-title">Примеры работ</h2>
+    <section id="portfolio">
+        <h2 class="section-title">Приклади робіт</h2>
         <div class="slider-container">
-            
-            <button class="slider-btn prev-btn"><i class="fa-solid fa-chevron-left"></i></button>
             
             <div class="slider-track-wrapper">
                 <div class="slider-track" id="portfolio-track"></div>
             </div>
-            
-            <button class="slider-btn next-btn"><i class="fa-solid fa-chevron-right"></i></button>
+
+            <div class="slider-controls">
+                <button class="slider-btn prev-btn" aria-label="Попереднє відео"><i class="fa-solid fa-chevron-left"></i></button>
+                <button class="slider-btn next-btn" aria-label="Наступне відео"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
             
         </div>
     </section>
 
-    <section id="contact" class="cta-box">
-        <h2 style="font-size: 48px; margin-bottom: 20px;">Запустим проект?</h2>
-        <p style="color: #86868b; margin-bottom: 40px; font-size: 18px;">Свяжитесь со мной прямо сейчас, чтобы обсудить детали вашего видео.</p>
-        
-        <a href="https://t.me/AmahitoS" class="btn-tg" target="_blank">Написать в Telegram</a>
+    <section id="contact">
+        <div class="cta-box">
+            <h2>Запустимо проєкт?</h2>
+            <p>Зв’яжіться зі мною просто зараз, щоб обговорити деталі вашого відео та втілити ідеї в життя.</p>
+            <a href="https://t.me/AmahitoS" class="btn-tg" target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-telegram"></i>
+                <span>Написати в Telegram</span>
+            </a>
+        </div>
     </section>
 
+    <footer>
+        © <span id="year"></span> AmahitoS. Усі права захищено.
+    </footer>
+
     <script>
-        // Расчет задержки (delay) для плавного появления букв
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Анімація появи літер у заголовках
         document.querySelectorAll('.bounce-text').forEach(element => {
             const spans = element.querySelectorAll('span');
             spans.forEach((span, index) => {
@@ -574,59 +765,48 @@
             });
         });
 
-        const sections = document.querySelectorAll('section:not(.hero)'); // Исключаем hero из обзервера
-
-        const observerOptions = {
-            root: null,
-            threshold: 0.1, 
-            rootMargin: "0px 0px -40px 0px"
-        };
-
+        // Плавна поява секцій при скролі
+        const sections = document.querySelectorAll('section:not(.hero)');
         const sectionObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     entry.target.classList.add('reveal');
-                } else {
-                    entry.target.classList.remove('reveal'); 
                 }
             });
-        }, observerOptions);
-
-        sections.forEach(section => {
-            sectionObserver.observe(section);
+        }, {
+            root: null,
+            threshold: 0.1,
+            rootMargin: "0px 0px -40px 0px"
         });
 
-        // ИСПРАВЛЕННЫЙ АВТОМАТИЧЕСКИЙ СКАНИРОВЩИК ВИДЕОФАЙЛОВ
+        sections.forEach(section => sectionObserver.observe(section));
+
+        // ПАРАЛЕЛЬНИЙ АВТОМАТИЧНИЙ СКАНЕР ВІДЕОФАЙЛІВ
         const track = document.getElementById('portfolio-track');
         const prevBtn = document.querySelector('.prev-btn');
         const nextBtn = document.querySelector('.next-btn');
         let currentIndex = 0;
         let slides = [];
-        let updateSlider; 
+        let updateSlider;
 
         async function autoLoadVideos() {
             const maxVideosCheck = 20;
-            let loadedCount = 0;
+            const checks = Array.from({ length: maxVideosCheck }, (_, i) => {
+                const url = `work${i + 1}.mp4`;
+                return fetch(url, { method: 'HEAD' })
+                    .then(res => (res.ok ? url : null))
+                    .catch(() => null);
+            });
 
-            // Теперь проверяем все 20 слотов независимо от того, пропущен ли какой-то номер
-            for (let index = 1; index <= maxVideosCheck; index++) {
-                const videoUrl = `work${index}.mp4`;
-                try {
-                    const response = await fetch(videoUrl, { method: 'HEAD' });
-                    if (response.ok) {
-                        loadedCount++;
-                        createVideoSlide(videoUrl, loadedCount);
-                    }
-                } catch (error) {
-                    // Игнорируем ошибку и идем дальше по циклу
-                }
-            }
+            const results = await Promise.all(checks);
+            const validVideos = results.filter(Boolean);
 
-            if (loadedCount === 0) {
-                track.innerHTML = `<div class="video-slide active" style="display:flex; align-items:center; justify-content:center; text-align:center; padding:20px; color:#86868b; font-size:15px;">Загрузи файлы с именами work1.mp4, work2.mp4 в репозиторий GitHub, чтобы они появились здесь автоматически!</div>`;
+            if (validVideos.length === 0) {
+                track.innerHTML = `<div class="video-slide active" style="display:flex; align-items:center; justify-content:center; text-align:center; padding:24px; color:#86868b; font-size:15px; line-height:1.5;">Завантаж файли з назвами work1.mp4, work2.mp4 у репозиторій GitHub, щоб вони з’явилися тут автоматично!</div>`;
                 return;
             }
 
+            validVideos.forEach((url, idx) => createVideoSlide(url, idx + 1));
             initSliderLogic();
         }
 
@@ -672,28 +852,25 @@
             slides = document.querySelectorAll('.video-slide');
             
             updateSlider = function() {
-                if(slides.length === 0) return;
+                if (slides.length === 0) return;
 
                 slides.forEach((slide, index) => {
                     const video = slide.querySelector('video');
-                    
                     if (index === currentIndex) {
                         slide.classList.add('active');
-                        if (video) {
-                            video.controls = true; 
-                        }
+                        if (video) video.controls = true;
                     } else {
                         slide.classList.remove('active');
                         if (video) {
-                            video.controls = false; 
-                            video.pause(); 
+                            video.controls = false;
+                            video.pause();
                         }
                     }
                 });
 
                 const wrapperWidth = track.parentElement.offsetWidth;
                 const slideWidth = slides[currentIndex].offsetWidth;
-                const gap = 30; 
+                const gap = 30;
 
                 let totalOffset = 0;
                 for (let i = 0; i < currentIndex; i++) {
@@ -702,25 +879,20 @@
 
                 const centerPosition = (wrapperWidth - slideWidth) / 2;
                 track.style.transform = `translateX(${centerPosition - totalOffset}px)`;
-            }
+            };
 
-            prevBtn.addEventListener('click', () => {
-                if (currentIndex > 0) {
-                    currentIndex--;
-                } else {
-                    currentIndex = slides.length - 1; 
-                }
+            const goPrev = () => {
+                currentIndex = currentIndex > 0 ? currentIndex - 1 : slides.length - 1;
                 updateSlider();
-            });
+            };
 
-            nextBtn.addEventListener('click', () => {
-                if (currentIndex < slides.length - 1) {
-                    currentIndex++;
-                } else {
-                    currentIndex = 0; 
-                }
+            const goNext = () => {
+                currentIndex = currentIndex < slides.length - 1 ? currentIndex + 1 : 0;
                 updateSlider();
-            });
+            };
+
+            prevBtn.addEventListener('click', goPrev);
+            nextBtn.addEventListener('click', goNext);
 
             slides.forEach((slide, index) => {
                 slide.addEventListener('click', () => {
@@ -730,6 +902,25 @@
                     }
                 });
             });
+
+            // Перемикання стрілками клавіатури
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowLeft') goPrev();
+                if (e.key === 'ArrowRight') goNext();
+            });
+
+            // Підтримка свайпів на мобільних
+            let touchStartX = 0;
+            track.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+
+            track.addEventListener('touchend', (e) => {
+                const diff = touchStartX - e.changedTouches[0].screenX;
+                if (Math.abs(diff) > 40) {
+                    diff > 0 ? goNext() : goPrev();
+                }
+            }, { passive: true });
 
             window.addEventListener('resize', updateSlider);
             setTimeout(updateSlider, 150);
